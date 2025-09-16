@@ -110,7 +110,9 @@ def deconstruct(char):
 
             combined_final = f"{vowel_value_yuezhu} {final_consonant_value_yuezhu}"
 
-        tone_value = int(char_buffer[len(char_buffer) - 1]) - 1
+        # Convert tone value
+        tone_lookup = data['jyut_to_yuezh']
+        tone_value = tone_lookup[int(char_buffer[len(char_buffer) - 1]) - 1] - 1
 
         finals = data['finals']
 
@@ -126,6 +128,7 @@ def deconstruct(char):
         # GET VOWEL WITH TONE
         vowel_tones = data['vowel_tones']
         # print(final_block, char, vowel_value_yuezhu, initial_value_yuezhu, final_consonant_value_yuezhu)
+
         vowel_with_tone = vowel_tones[final_block[0]][tone_value]
 
         # FINAL
@@ -166,14 +169,24 @@ def parse(string):
             final += deconstruct(data[string[i]]) + " "
     return final
 
-
-def main():
+def demo():
     test = """各位觀眾，大家好，歡迎收睇今晚嘅新聞報道，我係[主播名]。"""
     print(f"ZH (汉子 {parse('汉子')} {get_jyutping('汉子')}):\n", test)
     print(f"Jyutping (粤拼 {parse('粤拼')} {get_jyutping('粤拼')}):\n", get_jyutping(test))
     print()
     print(f"ZH (汉子 {parse('汉子')} {get_jyutping('汉子')}):\n", test)
     print(f"yuezhu (粤注 {parse('粤注')} {get_jyutping('粤注')}):\n", parse(test))
+
+    numbers = "一二三四五六七八九十"
+    print()
+    print(numbers)
+    print(get_jyutping(numbers))
+    print(parse(numbers))
+
+
+def main():
+    # parse("你好")
+    pass
 
 
 if __name__ == '__main__':
