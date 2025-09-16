@@ -6,4 +6,4 @@ Converts input Hanzi text into Yuezhu romanization.
 \**Only processes per-character, does not account for multi-character pronunciation.*
 
 Hanzi to Jyutping JSON data adapted from PyJyutping by MacroYau
-https://github.com/MacroYau/PyJyutping/tree/master?tab=MIT-1-ov-file
+https://github.com/MacroYau/PyJyutping/blob/master/pyjyutping/jyutping.py
